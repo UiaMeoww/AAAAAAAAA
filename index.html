@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day!</title>
+    <style>
+        :root {
+            --rose-color: #e63946;
+            --rose-dark: #9b2226;
+            --leaf-green: #2d6a4f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* The Rose Container */
+        .rose-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            animation: bloom 3s ease-in-out forwards;
+        }
+
+        /* Blooming Animation */
+        @keyframes bloom {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Petals of the main rose */
+        .petal {
+            position: absolute;
+            background: var(--rose-color);
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            box-shadow: inset 0 0 20px var(--rose-dark);
+            width: 80px;
+            height: 100px;
+            left: 60px;
+            transform-origin: bottom center;
+        }
+
+        /* Positioning individual petals to form a bud */
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-20px); }
+        .petal:nth-child(2) { transform: rotate(72deg) translateY(-20px); }
+        .petal:nth-child(3) { transform: rotate(144deg) translateY(-20px); }
+        .petal:nth-child(4) { transform: rotate(216deg) translateY(-20px); }
+        .petal:nth-child(5) { transform: rotate(288deg) translateY(-20px); }
+
+        /* Floating elements (Petals & Leaves) */
+        .floating-item {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .falling-petal {
+            background: #ff4d6d;
+            border-radius: 50% 0 50% 50%;
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+
+        .falling-leaf {
+            background: var(--leaf-green);
+            border-radius: 0 100% 0 100%;
+            width: 15px;
+            height: 25px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            position: absolute;
+            bottom: 10%;
+            color: var(--rose-dark);
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+            animation: fadeIn 5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Rose Day</h1>
+
+    <div class="rose-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <script>
+        function createFloatingItem(type) {
+            const item = document.createElement('div');
+            item.className = `floating-item ${type === 'petal' ? 'falling-petal' : 'falling-leaf'}`;
+            
+            // Random horizontal position
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            // Random animation duration
+            const duration = Math.random() * 3 + 4;
+            item.style.transition = `transform ${duration}s linear, top ${duration}s linear`;
+            
+            document.body.appendChild(item);
+
+            // Animate after a tiny timeout
+            setTimeout(() => {
+                item.style.top = '110vh';
+                item.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 100 - 50}px)`;
+            }, 100);
+
+            // Remove from DOM after animation
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+
+        // Spawn items continuously
+        setInterval(() => createFloatingItem('petal'), 400);
+        setInterval(() => createFloatingItem('leaf'), 800);
+    </script>
+</body>
+</html>
